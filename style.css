@@ -14,3 +14,51 @@ dialog{width:min(620px,94%);background:var(--paper);color:inherit;border:1px sol
 @media(max-width:760px){nav{display:none}nav.open{display:flex;position:absolute;top:100%;left:0;width:100%;height:auto;padding:22px 0;background:var(--paper);justify-content:center;border-bottom:1px solid var(--rule);font-size:.93rem}#menu{display:block;font-size:1.35rem;padding:4px}.courses{margin:0 auto}#search{margin:0;padding:6px}.euro .hero h1{font-size:10.4vw}.unit strong{padding:0}}
 @media(max-width:420px){.logo{font-size:1.45rem;gap:4px}.logo svg{width:26px}.courses a{font-size:.81rem;padding:8px}.bar{gap:3px}.unit{column-gap:6px}.note h3,article h1,.info h2{overflow-wrap:anywhere}}
 @media(max-width:355px){.logo svg{display:none}.courses a{padding:8px 6px}.timeline select{font-size:.78rem}}
+
+/* Unit study views */
+.guidebar{margin:0 0 40px;font-size:1rem;color:var(--gray)}
+.reading h1{font-size:clamp(2.5rem,5vw,4rem);margin-bottom:28px}
+.modes{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:38px;border-block:1px solid var(--rule);background:var(--paper)}
+.modes a{display:block;padding:17px 0;font-size:1.12rem;position:relative}
+.modes [aria-current]{color:var(--red)}
+.modes [aria-current]:after{content:'';position:absolute;bottom:-1px;left:0;right:0;border-bottom:2px solid}
+.opening,.dictionary,.contents{margin:34px 0 38px}
+.reading h2{font-size:clamp(1.7rem,3vw,2.1rem);line-height:1.13;letter-spacing:-.035em}
+.keyideas{list-style:none;padding:0;margin:13px 0 36px;counter-reset:concept}
+.keyideas li{border-top:1px solid var(--rule);counter-increment:concept}
+.keyideas a{display:grid;align-items:center;grid-template-columns:2.2rem auto 1.25rem;gap:15px;padding:20px 0}
+.keyideas a:before{content:counter(concept,decimal-leading-zero);font-style:italic;color:var(--red);font-size:1.4rem;align-self:start}
+.keyideas a p{margin:4px 0 0;font-size:1.06rem;line-height:1.4}
+.practice{padding:28px clamp(16px,3vw,32px);background:#f1ebdf;margin:28px 0}
+.practice h2{margin-top:12px;font-size:1.6rem}
+.contents summary{font-size:1.35rem;text-decoration:none;margin:0}
+.reading summary{display:list-item}
+.contents ol{columns:2;column-gap:45px;margin:14px 0;padding-left:25px}
+.contents li{padding:6px 0 6px;break-inside:avoid}
+.contents li::marker{color:var(--red);font-style:italic}
+.chapter,.word{scroll-margin-top:85px}
+.chapter:not(.practice){padding:30px 0 8px;border-top:1px solid}
+.chapter .lead{font-style:italic;color:var(--red);font-size:1.25rem}
+.chapter p{line-height:1.58}
+.evidence{margin-top:26px}
+.chapter .note{padding:18px 0}
+.chapter .note:last-child{border:0}
+.note a{align-self:start}
+.note p{font-size:1.05rem}
+.endlinks{padding-top:22px;border-top:1px solid var(--rule)}
+.findterm{margin:20px 0}
+.findterm input{font-size:1rem;border:1px solid var(--rule);border-radius:4px;padding:11px 14px;min-width:0}
+.findterm button{white-space:nowrap;padding:10px 14px;border:1px solid;border-radius:4px}
+.words{display:grid;grid-template-columns:1fr 1fr;align-items:start;gap:0 32px}
+.word{position:relative;border-top:1px solid var(--rule)}
+.word button{width:100%;text-align:left;padding:16px 0;display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:1.12rem}
+.word button:after{content:'+';font-size:1.3rem;color:var(--red)}
+.word.pinned button:after{content:'−'}
+.word.pinned button{color:var(--red)}
+.definition{display:none;font-size:1rem;line-height:1.45}
+.pinned .definition{display:block;padding:0 20px 18px 0}
+@media(hover:hover){.word:not(.dismiss,.pinned):hover .definition{display:block;position:absolute;top:100%;width:100%;z-index:1;background:var(--ink);color:var(--paper);padding:14px 17px;border-radius:4px;box-shadow:0 6px 16px #201f1b1a}}
+.word:not(.dismiss,.pinned) button:focus-visible+.definition{display:block;padding:0 15px 16px 0}
+@media(max-width:660px){.modes{gap:0;justify-content:space-between}.modes a{font-size:clamp(.86rem,4.4vw,1rem)}.guidebar{margin-bottom:28px;font-size:.94rem}.keyideas a{gap:8px;grid-template-columns:1.7rem auto 1rem}.keyideas h3,.keyideas a:before{font-size:1.2rem}.contents ol{columns:1}.words{grid-template-columns:1fr}.reading h1{font-size:clamp(2rem,9vw,2.65rem)}.reading p{font-size:1.02rem}.opening,.dictionary,.contents{margin:24px 0}.word button{font-size:1.05rem}}
+@media print{header,.modes,.guidebar,.endlinks,.findterm,footer.wrap{display:none}.word .definition{display:block;position:static;padding-bottom:10px}.word,.note{break-inside:avoid}}
+.word.above:not(.pinned) .definition{top:auto;bottom:100%}.word:not(.pinned) .definition{pointer-events:none}
